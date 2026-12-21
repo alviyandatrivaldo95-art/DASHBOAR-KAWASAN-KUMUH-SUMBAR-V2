@@ -2528,9 +2528,9 @@ function updateJudulGrafik(konfigurasi) {
 // INFORMASI KAB/KOTA DAN KATEGORI KAWASAN
 function hitungInformasiKabKota(dataTerpilih) {
   let totalKK = 0;
-  let jumlahRingan = 0;
-  let jumlahSedang = 0;
-  let jumlahBerat = 0;
+  let jumlahAreaDiBawah10 = 0;
+  let jumlahArea10Sampai15 = 0;
+  let jumlahAreaDiAtas15 = 0;
 
   const namaRingan = [];
   const namaSedang = [];
@@ -2548,27 +2548,38 @@ function hitungInformasiKabKota(dataTerpilih) {
       return;
     }
 
+    const luasKawasan = ubahMenjadiAngka(
+      ambilNilaiSpreadsheet(
+        dataBaris,
+        HEADER_SPREADSHEET.LUAS_PERMUKIMAN_KUMUH
+      )
+    );
+
+    if (luasKawasan > 0 && luasKawasan < 10) {
+      jumlahAreaDiBawah10++;
+    } else if (luasKawasan >= 10 && luasKawasan <= 15) {
+      jumlahArea10Sampai15++;
+    } else if (luasKawasan > 15) {
+      jumlahAreaDiAtas15++;
+    }
+
     const nilaiKategori = ambilNilaiSpreadsheet(
       dataBaris,
       HEADER_SPREADSHEET.KATEGORI
     );
 
     if (kategoriAdalah(nilaiKategori, "ringan")) {
-      jumlahRingan++;
       namaRingan.push(namaKawasan);
     } else if (kategoriAdalah(nilaiKategori, "sedang")) {
-      jumlahSedang++;
       namaSedang.push(namaKawasan);
-    } else if (kategoriAdalah(nilaiKategori, "berat")) {
-      jumlahBerat++;
     }
   });
 
   return {
     totalKK,
-    jumlahRingan,
-    jumlahSedang,
-    jumlahBerat,
+    jumlahAreaDiBawah10,
+    jumlahArea10Sampai15,
+    jumlahAreaDiAtas15,
     namaRingan,
     namaSedang
   };
@@ -2580,19 +2591,25 @@ function updateInformasiKabKota(informasiKabKota) {
     elemenTotalKK.textContent = formatAngkaBulat(informasiKabKota.totalKK);
   }
 
-  const elemenJumlahRingan = document.getElementById("jumlahRingan");
-  if (elemenJumlahRingan) {
-    elemenJumlahRingan.textContent = informasiKabKota.jumlahRingan;
+  const elemenJumlahAreaDiBawah10 =
+    document.getElementById("jumlahAreaDiBawah10");
+  if (elemenJumlahAreaDiBawah10) {
+    elemenJumlahAreaDiBawah10.textContent =
+      informasiKabKota.jumlahAreaDiBawah10;
   }
 
-  const elemenJumlahSedang = document.getElementById("jumlahSedang");
-  if (elemenJumlahSedang) {
-    elemenJumlahSedang.textContent = informasiKabKota.jumlahSedang;
+  const elemenJumlahArea10Sampai15 =
+    document.getElementById("jumlahArea10Sampai15");
+  if (elemenJumlahArea10Sampai15) {
+    elemenJumlahArea10Sampai15.textContent =
+      informasiKabKota.jumlahArea10Sampai15;
   }
 
-  const elemenJumlahBerat = document.getElementById("jumlahBerat");
-  if (elemenJumlahBerat) {
-    elemenJumlahBerat.textContent = informasiKabKota.jumlahBerat;
+  const elemenJumlahAreaDiAtas15 =
+    document.getElementById("jumlahAreaDiAtas15");
+  if (elemenJumlahAreaDiAtas15) {
+    elemenJumlahAreaDiAtas15.textContent =
+      informasiKabKota.jumlahAreaDiAtas15;
   }
 
   const elemenInfoRingan = document.getElementById("infoRingan");
