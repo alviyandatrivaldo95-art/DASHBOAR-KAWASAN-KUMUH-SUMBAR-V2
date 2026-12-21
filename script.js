@@ -72,7 +72,7 @@ function cekKolomKategori(
 
 // SUMBER DATA DAN HEADER SPREADSHEET
 const SPREADSHEET_ID =
-  "1hvWqhuZIPLFAzd0zl-ieioKOVaOU33HSnxT-fgg7iVs";
+  "1hvWqhuZIPLFAzd0zl-";
 
 const SHEET_GID = "1144857719"; // Tab PERHITUNGAN KUMUH
 const CSV_HEADER_ROW_INDEX = 3;
